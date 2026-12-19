@@ -1,0 +1,48 @@
+This Lesson taught me about the foundational concepts, approaches and techniques of threat hunting.
+
+What is Threat Hunting?
+    - Threat hunting is similar to incident response but the main difference is this: threat hunting is proactively searching your network and systems for IOCs instead of reactively responding to alerts. Threat hunting cuts down the average dwell time an attacker has in the network.
+    - There are several approaches to threat hunting. A mix of the approaches is most common and most effective for keeping an environment safe and secure.
+
+Threat Hunting Approaches:
+    1. Hypothesis-Driven Hunting
+        What is it?
+            - Hypothesis-Driven Hunting is when a hunter asks a question or acts on a suspicion. They form a hypothesis about what an attacker can or may have done and then they go and find evidence to either prove or disprove their hypothesis.
+        When is it useful?
+            - This approach is useful when the hunter has specific concerns with certain areas of focus such as: a user or group of users, a system or group of systems, or certain applicable attack scenarios. 
+    2. Intelligence-Driven Hunting:
+        What is it?
+            - Intelligence-Driven Hunting is when a hunter uses intelligence about certain attacking groups that target their industry or geographic area and searched for the group's TTPs in their network.
+        When is it useful?
+            - This approach is useful when bad actors that target the huter's field have details about their TTPs released.
+    3. Indicator-Driven Hunting:
+        What is it?
+            - This approach is when a hunter chooses published IOCs and uses those artifiacts to scan the system for matching results.
+        When is it useful?
+            -  This approach is useful when the hunter has a large environment and has a large number of IOCs to scan for. This approach is the easiest to automate.
+
+Threat Hunting Targets:
+    1. Known Malware:
+        - This target is straightforward. Known malware identifiers like the file hash, signatures, and behavioral analysis can be posted on sites like VirusTotal. 
+    2. Attack Residues:
+        - Attack residues are evidence of an attackers actions. These include things like executed code, commands that were ran, accessing files, establishing network connections and so on. 
+        - This target is not malware-specific. It some of the artifacts are common across many attack methods.
+    3. Known Vulnerabilities:   
+        - This is when a new or already known vulnerability exists and the hunter searches for evidence of that vulnerability being exploited or an attempt to exploit it.
+
+Threat Hunting Techniques:
+    - Threat hunters use many different data sources to locate evidence of a threat. These sources include logs, EDR data, SIEMs network traffic and so much more.
+    Methods:
+        1. Attack Signatures:
+            - A pattern of malicious activity. Attack signatures could include a file hash, a command-line pattern, behaviors and more.
+            - Signatures work well for known threats, not so well for zero-day threats and variations.
+        2. IOCs 
+            - Searching for recent and relevant IOCs such as known-bad IP addresses, URLs, file hashes, and email accounts.
+        3. Behavioral Pattern Analysis:
+            - Looking for a string of events that together suggest malicious activity, even if on their own they may seem harmless.
+            - This is useful in identifying unknown threats by noticing malicious activity patterns. Legitimate activity can cause false positivies though.
+        4. Logical Queries and Anomaly Detection:
+            - Looking for anything abnormal such as: performing actions out of working hours, a user accessing files they shouldn't have access to, users running commands they shouldn't be able to or haven't previously.
+
+The practical scenario at the end of the lesson had me test my knowledge of approaches and targets. A professional write-up was created about an APT targeting my sector. The threat was sophisticated and very flexible. Their tools changed often so IOCs would not be most effective. I decided that using a Intelligence-driven approach would be most effective, paired with targeting behavioral patterns. I answered correctly and gained my FLAG!
+    
